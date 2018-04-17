@@ -535,7 +535,10 @@ xfs_dinode_verify(
 		 * for freed inodes as well.
 		 */
 		switch (dip->di_aformat) {
-		case 0:
+		case XFS_DINODE_FMT_LOCAL:
+			if (dip->di_anextents)
+				return __this_address;
+		/* fall through */
 		case XFS_DINODE_FMT_EXTENTS:
 			break;
 		default:
